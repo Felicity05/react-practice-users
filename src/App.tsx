@@ -1,18 +1,12 @@
 import "./styles.css";
-import { UserList } from "./UserList";
-import { SignupForm } from "./signup/SignupForm";
-import {useState} from "react";
+import { AutoAccordion } from "./accordion/AutoAccordion";
+import {ITEMS} from "./accordion/items";
 
+// Practice branch: only the exercise renders. The user directory and signup form are still on main.
 export default function App() {
- const [showUsers, setShowUsers] = useState(true);
-
   return (
     <div className="App">
-      <button onClick={() => setShowUsers(!showUsers)}>{showUsers ? "Hide Users" : "Show Users"}</button>
-      {showUsers && <UserList />}
-      <hr />
-      <SignupForm />
-      <hr />
+      <AutoAccordion items={ITEMS}/>
     </div>
   );
 }
